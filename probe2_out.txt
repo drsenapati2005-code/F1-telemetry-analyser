@@ -1,0 +1,26 @@
+﻿=== uv version ===
+uv 0.12.5 (210d1f678 2026-08-14 x86_64-pc-windows-msvc)
+=== uv python list ===
+cpython-3.15.0rc1-windows-x86_64-none                 <download available>
+cpython-3.15.0rc1+freethreaded-windows-x86_64-none    <download available>
+cpython-3.14.7-windows-x86_64-none                    C:\Users\drsof\AppData\Roaming\uv\python\cpython-3.14.7-windows-x86_64-none\python.exe
+cpython-3.14.7-windows-x86_64-none                    C:\Users\drsof\.local\bin\python3.14.exe
+cpython-3.14.7-windows-x86_64-none                    C:\Users\drsof\AppData\Roaming\uv\python\cpython-3.14-windows-x86_64-none\python.exe
+cpython-3.14.7+freethreaded-windows-x86_64-none       <download available>
+cpython-3.13.15-windows-x86_64-none                   <download available>
+cpython-3.13.15+freethreaded-windows-x86_64-none      <download available>
+cpython-3.12.14-windows-x86_64-none                   <download available>
+cpython-3.11.16-windows-x86_64-none                   <download available>
+cpython-3.10.21-windows-x86_64-none                   <download available>
+cpython-3.9.25-windows-x86_64-none                    <download available>
+cpython-3.8.20-windows-x86_64-none                    <download available>
+pypy-3.11.15-windows-x86_64-none                      <download available>
+pypy-3.10.16-windows-x86_64-none                      <download available>
+pypy-3.9.19-windows-x86_64-none                       <download available>
+pypy-3.8.16-windows-x86_64-none                       <download available>
+graalpy-3.12.0-windows-x86_64-none                    <download available>
+graalpy-3.11.0-windows-x86_64-none                    <download available>
+graalpy-3.10.0-windows-x86_64-none                    <download available>
+=== existing venv site-packages ===
+python3.14
+=== done ===

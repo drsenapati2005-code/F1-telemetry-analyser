@@ -1,0 +1,82 @@
+﻿=== if py ok ===
+C:\Users\drsof\AppData\Roaming\uv\python\cpython-3.14.7-windows-x86_64-none\python.exe
+
+=== creating .venv ===
+
+=== installing into .venv ===
+uv.exe : Resolved 38 packages in 1.12s
+At C:\Users\drsof\OneDrive\Desktop\Projects\F1 
+telemetry\F1 telemetry analyser\tools\setup_env.ps1:16 
+char:1
++ & "C:\Users\drsof\.local\bin\uv.exe" pip install 
+--python ".venv\Scri ...
++ ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+~~~~~~~~~~~~~~~
+    + CategoryInfo          : NotSpecified: (Resolved 3 
+   8 packages in 1.12s:String) [], RemoteException
+    + FullyQualifiedErrorId : NativeCommandError
+ 
+Downloading scipy (35.6MiB)
+Downloading numpy (12.1MiB)
+Downloading cryptography (3.8MiB)
+Downloading pydantic-core (2.2MiB)
+Downloading fonttools (2.8MiB)
+Downloading pillow (6.9MiB)
+Downloading pandas (10.3MiB)
+Downloading rapidfuzz (2.0MiB)
+Downloading matplotlib (9.1MiB)
+ Downloaded rapidfuzz
+ Downloaded pydantic-core
+ Downloaded fonttools
+ Downloaded cryptography
+ Downloaded pillow
+ Downloaded matplotlib
+ Downloaded numpy
+ Downloaded pandas
+ Downloaded scipy
+Prepared 38 packages in 6.76s
+Installed 38 packages in 1.93s
+ + annotated-types==0.8.0
+ + attrs==26.1.0
+ + cattrs==26.2.1
+ + certifi==2026.11.20
+ + cffi==2.1.1
+ + charset-normalizer==3.5.3
+ + contourpy==1.4.0
+ + cryptography==51.0.1
+ + cycler==0.12.1
+ + fastf1==3.10.0
+ + fonttools==4.69.1
+ + idna==3.22
+ + kiwisolver==1.5.1
+ + matplotlib==3.11.2
+ + msgpack==1.2.4
+ + numpy==2.5.5
+ + packaging==26.4
+ + pandas==3.1.2
+ + pillow==13.0.0
+ + platformdirs==4.16.0
+ + pycparser==3.12
+ + pydantic==2.14.4
+ + pydantic-core==2.50.5
+ + pyjwt==2.15.1
+ + pyparsing==3.3.4
+ + python-dateutil==4.0.0
+ + rapidfuzz==4.0.1
+ + requests==2.34.2
+ + requests-cache==1.4.0
+ + scipy==1.18.1
+ + signalrcore==1.1.0
+ + timple==0.1.8
+ + typing-extensions==4.16.0
+ + typing-inspection==0.4.5
+ + tzdata==2026.6
+ + url-normalize==4.0.0
+ + urllib3==2.8.1
+ + websockets==17.4
+
+=== verify ===
+pandas 3.1.2
+numpy 2.5.5
+matplotlib 3.11.2
+=== done ===

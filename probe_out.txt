@@ -1,0 +1,14 @@
+﻿=== python candidates ===
+FOUND C:\msys64\ucrt64\bin\python.exe
+=== path python ===
+C:\Users\drsof\OneDrive\Desktop\Projects\F1 telemetry\F1 telemetry analyser\venv\bin\python.exe
+C:\msys64\ucrt64\bin\python.exe
+C:\Users\drsof\AppData\Local\Microsoft\WindowsApps\python.exe
+=== venv python tags ===
+3.14.7 (main, Aug  8 2026, 21:15:19)  [MINGW GCC UCRT 16.2.0 64 bit (AMD64)]
+Windows-11-10.0.26300-SP0
+mingw_x86_64_ucrt_gnu
+cpython-314
+=== uv ===
+C:\Users\drsof\.local\bin\uv.exe
+=== done ===
