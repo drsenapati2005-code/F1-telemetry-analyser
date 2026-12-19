@@ -1,0 +1,28 @@
+# Virtual environments
+venv/
+.venv/
+env/
+
+# Python bytecode / caches
+__pycache__/
+*.py[cod]
+*.egg-info/
+.pytest_cache/
+
+# Raw telemetry downloads and caches (large, regenerable)
+data/raw/
+cache/
+fastf1_cache/
+
+# Generated charts (reproducible by running main.py)
+data/*.png
+
+# OS / editor files
+.DS_Store
+Thumbs.db
+.idea/
+.vscode/
+check*.txt
+# Temporary pip logs
+pip_*.log
+pip_pid.txt

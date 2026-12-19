@@ -1,0 +1,8 @@
+# F1 Telemetry Analyser — Python dependencies
+pandas>=2.0
+numpy>=1.24
+matplotlib>=3.7
+
+# Optional: live/historical F1 telemetry download.
+# The project runs without it (falls back to a generated sample lap).
+fastf1>=3.0

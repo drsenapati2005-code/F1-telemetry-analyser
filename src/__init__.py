@@ -1,0 +1,1 @@
+"""Source package for the F1 Telemetry Analyser."""
