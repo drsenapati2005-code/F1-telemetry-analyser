@@ -7,11 +7,14 @@ A Python-based Formula 1 telemetry data engineering and analysis project. Loads 
 ```text
 F1 telemetry analyser/
 ├── AGENTS.md           # Project coding rules and layout conventions
-├── requirements.txt    # Python dependencies (pandas, numpy, matplotlib, fastf1)
+├── requirements.txt    # Python dependencies (pandas, numpy, matplotlib, streamlit, fastf1)
 ├── main.py             # CLI entry point and reporting pipeline
+├── app.py              # Interactive Streamlit dashboard
+├── .github/workflows/
+│   └── tests.yml       # CI workflow running unittest on push/PR to main
 ├── src/
 │   ├── loader.py       # Cache, FastF1 session loader, and offline CSV fallback
-│   ├── processor.py    # Cleaning, distance resampling, delta & summary calculations
+│   ├── processor.py    # Cleaning, distance resampling, delta, & braking-zone analysis
 │   └── visualizer.py   # Headless Matplotlib chart generation into data/
 ├── data/               # Local telemetry CSV cache, sample CSV, and output PNGs
 └── tests/              # Unit and end-to-end verification tests
@@ -73,6 +76,16 @@ venv\Scripts\python.exe main.py --year 2024 --gp Silverstone --session FP1 --d1 
 ```powershell
 venv\Scripts\python.exe -m unittest discover -s tests -v
 ```
+
+## Interactive Dashboard (Streamlit)
+
+Launch the Streamlit dashboard to explore KPI summaries, braking-zone & apex comparisons, and tabbed telemetry charts interactively:
+
+```powershell
+venv\Scripts\python.exe -m streamlit run app.py
+```
+
+Sidebar controls include Season Year, Grand Prix, Session, Driver 1, Driver 2, Distance Samples, Local Cache toggle, and **Offline Demo Mode**.
 
 ## Generated Charts
 

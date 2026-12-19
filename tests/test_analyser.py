@@ -11,10 +11,13 @@ from unittest.mock import patch
 import numpy as np
 import pandas as pd
 
+import app as dashboard_app
 import main as cli_main
 from src import loader
 from src.processor import (
+    BRAKING_ZONE_COLUMNS,
     align_pair,
+    analyze_braking_zones,
     clean_telemetry,
     compare_drivers,
     compute_time_delta,
@@ -274,6 +277,69 @@ class ProcessorTests(unittest.TestCase):
         self.assertLess(float(result.lap_a["speed"].max()), 340.0)
         self.assertEqual(len(result.lap_a), 3)
 
+    def test_analyze_braking_zones_detects_zones_and_ignores_minor_dabs(self) -> None:
+        dist = np.linspace(0.0, 1000.0, 101)  # 10 m step
+        speed_a = np.full(101, 300.0)
+        brake_a = np.zeros(101)
+        # Minor dab around 100 m (speed drop 10 km/h < 30 km/h) -> ignored
+        brake_a[10:12] = 0.8
+        speed_a[10:13] = [295.0, 290.0, 295.0]
+        # Major zone 1: A brakes at 320 m (idx 32), min speed 115 km/h at 400 m (idx 40)
+        brake_a[32:40] = 1.0
+        speed_a[32:41] = np.linspace(300.0, 115.0, 9)
+        speed_a[41:50] = np.linspace(135.0, 300.0, 9)
+
+        speed_b = np.full(101, 300.0)
+        brake_b = np.zeros(101)
+        # Major zone 1: B brakes at 300 m (idx 30), min speed 100 km/h at 400 m (idx 40)
+        brake_b[30:40] = 1.0
+        speed_b[30:41] = np.linspace(300.0, 100.0, 11)
+        speed_b[41:50] = np.linspace(125.0, 300.0, 9)
+
+        df_a = pd.DataFrame(
+            {"distance": dist, "speed": speed_a, "throttle": np.full(101, 100.0), "brake": brake_a}
+        )
+        df_b = pd.DataFrame(
+            {"distance": dist, "speed": speed_b, "throttle": np.full(101, 100.0), "brake": brake_b}
+        )
+        result = compare_drivers(
+            loader.TelemetryData("VER", df_a, 15.0),
+            loader.TelemetryData("HAM", df_b, 15.5),
+            samples=101,
+        )
+        zones = analyze_braking_zones(result)
+        self.assertEqual(list(zones.columns), BRAKING_ZONE_COLUMNS)
+        self.assertEqual(len(zones), 1)
+        self.assertAlmostEqual(float(zones.iloc[0]["brake_start_a"]), 320.0, places=1)
+        self.assertAlmostEqual(float(zones.iloc[0]["brake_start_b"]), 300.0, places=1)
+        self.assertAlmostEqual(float(zones.iloc[0]["brake_start_delta_m"]), 20.0, places=1)
+        self.assertAlmostEqual(float(zones.iloc[0]["min_speed_a"]), 115.0, places=1)
+        self.assertAlmostEqual(float(zones.iloc[0]["min_speed_b"]), 100.0, places=1)
+        self.assertAlmostEqual(float(zones.iloc[0]["min_speed_delta"]), 15.0, places=1)
+
+        # Sample telemetry produces 10 corners, and flat-out lap produces empty DataFrame.
+        sample_res = compare_drivers(
+            loader.generate_sample(2024, "Silverstone", "Q", "VER"),
+            loader.generate_sample(2024, "Silverstone", "Q", "HAM"),
+        )
+        self.assertGreaterEqual(len(sample_res.braking_zones), 8)
+
+        flat_df = pd.DataFrame(
+            {
+                "distance": [0.0, 100.0, 200.0],
+                "speed": [300.0, 300.0, 300.0],
+                "throttle": [100.0, 100.0, 100.0],
+                "brake": [0.0, 0.0, 0.0],
+            }
+        )
+        flat_res = compare_drivers(
+            loader.TelemetryData("VER", flat_df, 2.4),
+            loader.TelemetryData("HAM", flat_df, 2.4),
+            samples=10,
+        )
+        self.assertTrue(flat_res.braking_zones.empty)
+        self.assertEqual(list(flat_res.braking_zones.columns), BRAKING_ZONE_COLUMNS)
+
 
 class VisualizerAndCliTests(unittest.TestCase):
     """Tests for Matplotlib rendering and CLI execution."""
@@ -417,6 +483,35 @@ class VisualizerAndCliTests(unittest.TestCase):
                 chart = out_dir / filename
                 self.assertTrue(chart.exists())
                 self.assertGreater(chart.stat().st_size, 1000)
+
+    def test_dashboard_table_formatting_and_app_smoke(self) -> None:
+        from streamlit.testing.v1 import AppTest
+
+        sample_res = compare_drivers(
+            loader.generate_sample(2024, "Silverstone", "Q", "VER"),
+            loader.generate_sample(2024, "Silverstone", "Q", "HAM"),
+        )
+        table = dashboard_app.format_braking_table(sample_res, sample_res.braking_zones)
+        self.assertFalse(table.empty)
+        self.assertIn("Zone", table.columns)
+        self.assertIn("Min Speed Delta (km/h)", table.columns)
+
+        app_path = Path(__file__).resolve().parent.parent / "app.py"
+        with tempfile.TemporaryDirectory() as tmp_dir:
+            tmp_data = Path(tmp_dir) / "data"
+            with (
+                patch.object(loader, "DATA_DIR", tmp_data),
+                patch.object(loader, "RAW_DIR", tmp_data / "raw"),
+                patch.object(dashboard_app, "DATA_DIR", tmp_data),
+                patch.object(loader, "_load_fastf1_session", return_value=None),
+            ):
+                at = AppTest.from_file(str(app_path))
+                at.run(timeout=30)
+                self.assertFalse(at.exception)
+                at.sidebar.checkbox[0].check().run(timeout=30)
+                self.assertFalse(at.exception)
+                self.assertGreaterEqual(len(at.metric), 5)
+                self.assertGreaterEqual(len(at.dataframe), 1)
 
 
 if __name__ == "__main__":

@@ -18,7 +18,12 @@ import sys
 from pathlib import Path
 
 from src.loader import DATA_DIR, load_driver_pair
-from src.processor import ComparisonResult, compare_drivers, format_lap_time
+from src.processor import (
+    ComparisonResult,
+    analyze_braking_zones,
+    compare_drivers,
+    format_lap_time,
+)
 from src.visualizer import plot_all
 
 
@@ -114,6 +119,42 @@ def print_report(result: ComparisonResult) -> None:
     print(f"  Max speed {result.driver_b:<4}      : {result.summary['max_speed_b']:.1f} km/h")
     print(f"  Full throttle {result.driver_a:<4}   : {result.summary['full_throttle_a']:.1f} % of lap")
     print(f"  Full throttle {result.driver_b:<4}   : {result.summary['full_throttle_b']:.1f} % of lap")
+
+    zones = (
+        result.braking_zones
+        if not result.braking_zones.empty
+        else analyze_braking_zones(result)
+    )
+    print("-" * 66)
+    print("  BRAKING ZONES & APEX SPEEDS")
+    if zones.empty:
+        print("  No major braking zones detected.")
+    else:
+        print(
+            f"  {'Zone':<6}"
+            f"{result.driver_a + ' Brk(m)':>11}"
+            f"{result.driver_b + ' Brk(m)':>11}"
+            f"{'Brk d(m)':>10}"
+            f"{result.driver_a + ' Min':>9}"
+            f"{result.driver_b + ' Min':>9}"
+            f"{'Min d':>8}"
+        )
+        for _, row in zones.iterrows():
+            brk_b = f"{row['brake_start_b']:.0f}" if row["brake_start_b"] == row["brake_start_b"] else "n/a"
+            brk_d = (
+                f"{row['brake_start_delta_m']:+.0f}"
+                if row["brake_start_delta_m"] == row["brake_start_delta_m"]
+                else "n/a"
+            )
+            print(
+                f"  Z{int(row['zone']):<5}"
+                f"{row['brake_start_a']:>11.0f}"
+                f"{brk_b:>11}"
+                f"{brk_d:>10}"
+                f"{row['min_speed_a']:>9.1f}"
+                f"{row['min_speed_b']:>9.1f}"
+                f"{row['min_speed_delta']:>+8.1f}"
+            )
     print("=" * 66)
     print()
 
